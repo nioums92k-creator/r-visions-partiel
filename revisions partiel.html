@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Révisions L3 Gestion – Janvier 2027</title>
+<meta name="claude:search" content="Site de révision personnel pour les examens de janvier 2027 en licence 3 gestion : compte à rebours, planning quotidien, cases à cocher, QCM interactifs avec correction, annales et flashcards. Fonctionne au doigt sur iPad et iPhone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf6f0;--card:#fffdf9;--tx:#3a3430;--mut:#8a8078;--ln:#ece4d9;--ac:#b5736a;--ok:#6f9a7a;--ko:#b5564b;--okb:#e6f0e8;--kob:#f6e3df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1b18;--card:#2a2522;--tx:#f0e8df;--mut:#b0a498;--ln:#3b3430;--ac:#d9988e;--okb:#25352a;--kob:#3e2623;--ok:#8fbf9c;--ko:#e58d82}}
+:root[data-theme="dark"]{--bg:#1f1b18;--card:#2a2522;--tx:#f0e8df;--mut:#b0a498;--ln:#3b3430;--ac:#d9988e;--okb:#25352a;--kob:#3e2623;--ok:#8fbf9c;--ko:#e58d82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{max-width:860px;margin:0 auto;padding:14px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600}h1{font-size:25px;margin:8px 0 2px}h2{font-size:19px;margin:20px 0 8px}
+.mut{color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(90,60,40,.06)}
+button,select{font:inherit;color:inherit;touch-action:manipulation;min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--card);padding:10px 14px}
+button{cursor:pointer}.pri{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;min-height:52px;font-size:13px;padding:4px 2px;border-radius:10px}
+nav button b{display:block;font-size:20px}nav button.on{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);font-weight:700}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 4px;border-bottom:1px solid var(--ln);cursor:pointer}
+.chk:last-child{border:0}.box{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--mut);display:grid;place-items:center;font-weight:800;color:#fff}
+.chk.d .box{background:var(--ok);border-color:var(--ok)}.chk.d .t{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}
+.cd{font-size:30px;font-weight:800;line-height:1}.bar{height:8px;border-radius:5px;background:var(--ln);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.late{color:var(--ko);font-weight:700;font-size:13px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:8px 0;min-height:56px}
+.opt.sel{border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.ko{background:var(--kob);border-color:var(--ko)}
+.ex{font-size:15px;margin:2px 0 8px 4px}.pill{font-size:12px;border-radius:6px;padding:1px 7px;border:1px solid var(--ln);color:var(--mut)}
+.fc{min-height:200px;display:grid;place-items:center;text-align:center;font-size:20px;padding:20px;width:100%}
+.big{font-size:44px;font-weight:800}
+</style></head><body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const K="rev-L3-2027";
+const UES=[
+{id:"cfa",n:"Comptabilité financière approfondie",s:"Compta approfondie",d:[2027,1,4],c:"#5a6796",ch:["Plan comptable et comptes principaux","Créances clients et dépréciations","Immobilisations et amortissements","Éléments à incorporer au coût d'une immobilisation","Amortissements dérogatoires et règle de la…","Opérations d'inventaire (TD)"]},
+{id:"conso",n:"Comportement du consommateur",s:"Comportement conso",d:[2027,1,4],c:"#a65b73",ch:["Introduction ; besoin, désir, motivation","Informations, perception, attention, interprétation","Apprentissage et mémorisation","Nature de l'achat et modèles","Les attitudes","Les influences sociales","Les influences individuelles","Processus de décision et de consommation"]},
+{id:"rh",n:"Introduction à la fonction RH",s:"Intro RH",d:[2027,1,6],c:"#4f817a",ch:["Qu'est-ce que la GRH ?","Le recrutement des salariés","L'évaluation des salariés"]},
+{id:"dci",n:"Décisions et choix d'investissement",s:"DCI",d:[2027,1,7],c:"#a87a3e",ch:["Caractéristiques d'un projet d'investissement","Admissibilité des projets (univers déterministe)","Coût moyen pondéré du capital","Incertitude et risque"]},
+{id:"cg",n:"Comptabilité de gestion",s:"Compta de gestion",d:[2027,1,11],c:"#55749d",ch:["La place de la comptabilité de gestion","Valorisation des stocks et encours","Analyse fonctionnelle des charges","Méthode des centres d'analyse","Méthode ABC","Direct costing","Autres méthodes de coûts partiels"]},
+{id:"diag",n:"Diagnostic financier",s:"Diagnostic financier",d:[2027,1,13],c:"#7d6a9b",ch:["Introduction","Soldes intermédiaires de gestion (SIG)","Bilan fonctionnel","Structure financière"]},
+{id:"stat",n:"Statistiques appliquées aux sciences de gestion",s:"Statistiques",d:[2027,1,15],c:"#a95c52",ch:["Régression linéaire simple","Régression linéaire multiple","ANOVA à 1 facteur","Régression logistique"]}];
+UES.sort((a,b)=>a.id==="conso"?-1:b.id==="conso"?1:0);
+// Contenus : ajoutés UE par UE. src = annale | prof | claude ; ps = propositions [texte, vrai?, explication]
+const QS=[
+{id:"x1",src:"claude",ue:"rh",ch:0,q:"Paternalisme et modalités de l'examen de GRH : quelles propositions sont exactes ? (exemple de démonstration)",ps:[
+["Le paternalisme est un mode de gestion du personnel issu d'entreprises familiales françaises du XIXe siècle.",1,"Vrai : c'est la définition donnée dans ton cours (chapitre 1)."],
+["Dans le paternalisme, le patron joue à la fois le rôle de père et de maître envers ses salariés.",1,"Vrai : c'est l'idée centrale du paternalisme."],
+["L'examen de GRH comporte 5 questions de cours de 4 points chacune.",1,"Vrai : d'après la fiche « Modalités exam RH »."],
+["L'examen de GRH dure 3 heures.",0,"Faux : l'examen terminal dure 2 heures."]]}];
+const FC=[
+{ue:"rh",ch:0,f:"Définir le paternalisme (exemple)",b:"Mode de gestion du personnel où le patron est à la fois père et maître envers ses salariés ; issu d'entreprises familiales françaises du XIXe siècle."}];
+const INFOS=[{ue:"rh",t:"Modalités de l'examen de GRH",b:"Examen terminal de 2 heures : 5 questions de cours de 4 points chacune. Programme : 4 thèmes au lieu de 6. Thème 1 : manuel jusqu'à la page 25 (modèle d'Ulrich) + pyramide d'Ansoff vue en cours. Thème 2 : chapitre 5 du manuel. À ne PAS apprendre : « Les défis RH en 2013 » et « Les attentes des DRH ». À confirmer : partie II.A (consignes orales contradictoires)."}];
+
+let S={done:{},hist:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const D=a=>new Date(a[0],a[1]-1,a[2]),day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),iso=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const fmt=d=>d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+const ue=id=>UES.find(u=>u.id===id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Planning : départ fixe 19/12/2026, hors 25/12 et 01/01
+const DAYS=[];for(let d=new Date(2026,11,21);d<=new Date(2027,0,1);d.setDate(d.getDate()+1)){if(d.getDay()!==0&&d.getDay()!==6)DAYS.push(new Date(d))}
+const PLAN={};
+UES.forEach(u=>{
+const idx=u.ch.map((_,i)=>i).filter(i=>!(u.id==="conso"&&i===0)),T=[],nb=i=>i+1+(u.id==="conso"&&i>0?1:0);for(let k=0;k<idx.length;k+=2){const g=idx.slice(k,k+2);T.push({id:u.id+":g"+g[0],l:(g.length>1?"Chapitres ":"Chapitre ")+g.map(nb).join(" et ")+" – "+g.map(i=>u.ch[i]).join(" ; "),u:u.id})}T.push({id:u.id+":qcm",l:"QCM, annales et flashcards – "+u.s,u:u.id});
+PLAN[u.id]=T});
+const ALL=Object.values(PLAN).flat();ALL.forEach((t,i)=>t.date=DAYS[Math.floor(i*DAYS.length/ALL.length)]);
+let tab="today",Q=null,FI=null,flt={};
+const TABS=[["today","","Jour"],["cours","","Cours"],["annale","","Annales"],["prof","","Profs"],["claude","","Claude"],["fc","","Cartes"],["info","","Infos"]];
+const tagU=u=>`<span class="tag" style="color:${u.c};background:color-mix(in srgb,${u.c} 15%,transparent)">${esc(u.s)}</span>`;
+const chk=t=>`<div class="chk ${S.done[t.id]?"d":""}" data-a="tg" data-i="${t.id}"><div class="box">${S.done[t.id]?"✓":""}</div><div class="t">${tagU(ue(t.u))} ${esc(t.l)}</div></div>`;
+function render(){document.getElementById("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" data-a="tab" data-i="${t[0]}">${t[2]}</button>`).join("");
+const A=document.getElementById("app");A.innerHTML=({today:vToday,cours:vCours,annale:()=>vQuiz("annale"),prof:()=>vQuiz("prof"),claude:()=>vQuiz("claude"),fc:vFc,info:vInfo})[tab]()}
+function vToday(){const n=day0(new Date()),k=iso(n);const due=ALL.filter(t=>iso(t.date)<=k&&!S.done[t.id]),nxt=ALL.filter(t=>t.date>n&&!S.done[t.id]);
+const dl=UES.map(u=>({u,j:Math.round((D(u.d)-n)/864e5)})).sort((a,b)=>a.j-b.j);
+let h=`<h1>Aujourd'hui · ${fmt(n)}</h1><div class="mut">Coche chaque tâche terminée, ta progression est enregistrée.</div><h2>À faire</h2><div class="card">`+(due.length?due.map(t=>chk(t)+(iso(t.date)<k?`<div class="late">En retard · prévu ${fmt(t.date)}</div>`:"")).join(""):"Rien de prévu pour le moment.")+"</div>";
+h+=`<h2>Compte à rebours</h2><div class="row wrap">`+dl.map(o=>`<div class="card" style="flex:1 1 200px;border-top:5px solid ${o.u.c}"><div class="mut">${esc(o.u.s)}</div><div class="cd">${o.j>0?"J-"+o.j:o.j===0?"Aujourd'hui":"Passé"}</div><div class="mut">${fmt(D(o.u.d))}</div></div>`).join("")+"</div>";
+const up=nxt.slice(0,8);h+="<h2>Les prochains jours</h2><div class='card'>"+(up.length?up.map(t=>`<div class="mut" style="margin-top:6px">${fmt(t.date)}</div>`+chk(t)).join(""):"Rien à venir.")+"</div>";return h}
+function vCours(){return "<h1>Mes cours</h1>"+UES.map(u=>{const T=PLAN[u.id],dn=T.filter(t=>S.done[t.id]).length,j=Math.round((D(u.d)-day0(new Date()))/864e5);
+return `<div class="card" style="border-left:6px solid ${u.c}"><div class="row sp"><b>${esc(u.n)}</b><span class="mut">${j>0?"J-"+j:"Passé"} · ${fmt(D(u.d))}</span></div><div class="bar"><i style="width:${100*dn/T.length}%"></i></div><div class="mut">${dn}/${T.length} faits</div>`+T.map(t=>chk(t).replace(tagU(u)+" ","")+`<div class="mut" style="margin:-8px 0 4px 42px;font-size:13px">prévu ${fmt(t.date)}</div>`).join("")+"</div>"}).join("")}
+function vQuiz(src){if(Q&&Q.src===src)return qRun();const pool=QS.filter(q=>q.src===src),f=flt[src]||{},ps=pool.filter(q=>(!f.u||q.ue===f.u)&&(f.c===undefined||f.c===""||q.ch==f.c));
+const name={annale:"Annales",prof:"QCM des profs",claude:"QCM Claude"}[src];const h=S.hist.filter(x=>x.src===src).slice(-5).reverse();
+let o=`<h1>${name}</h1><div class="mut">${src==="annale"?"Sujets d'annales en QCM avec correction.":src==="prof"?"Uniquement les QCM écrits par tes profs.":"Écrits à partir de tes cours, dans le style des annales."}</div><div class="card"><div class="row wrap"><select data-a="fu" data-s="${src}" style="flex:1 1 220px"><option value="">Toutes les UE</option>${UES.map(u=>`<option value="${u.id}" ${f.u===u.id?"selected":""}>${esc(u.s)}</option>`).join("")}</select>`;
+if(f.u)o+=`<select data-a="fc" data-s="${src}" style="flex:1 1 220px"><option value="">Tous les chapitres</option>${ue(f.u).ch.map((c,i)=>`<option value="${i}" ${String(f.c)===String(i)?"selected":""}>Chap. ${i+1} – ${esc(c)}</option>`).join("")}</select>`;
+o+=`</div><p>${ps.length} question(s) disponible(s)</p>`+(ps.length?`<button class="pri" data-a="go" data-i="${src}" style="width:100%">Lancer la série</button>`:`<div class="mut">Pas encore de contenu ici : il arrive UE par UE.</div>`)+"</div>";
+if(h.length)o+="<h2>Derniers scores</h2><div class='card'>"+h.map(x=>`<div class="row sp"><span>${x.ue?esc(ue(x.ue).s):"Toutes UE"}</span><b>${x.sc}/${x.n}</b></div>`).join("")+"</div>";return o}
+function qRun(){if(Q.end){const r=Q.res;return `<div class="card" style="text-align:center"><div class="mut">Score</div><div class="big">${Q.sc}/${Q.done}</div><p>${Q.done<Q.list.length?"Série arrêtée avant la fin.":"Série terminée."}</p><button class="pri" data-a="quit" style="width:100%">Retour</button></div>`}
+const q=Q.list[Q.i],lab=["A","B","C","D","E","F","G","H"];
+let o=`<div class="row sp"><span class="mut">Question ${Q.i+1}/${Q.list.length} · score ${Q.sc}/${Q.done}</span><button data-a="stop">Arrêter</button></div><div class="card"><div class="row wrap">${tagU(ue(q.ue))}<span class="pill">Chap. ${q.ch+1}</span>${q.low?'<span class="pill">confiance basse</span>':""}</div><p><b>${esc(q.q)}</b></p>`;
+q.order.forEach((p,k)=>{const t=q.ps[p],s=Q.sel[p];o+=Q.rev?`<div class="opt ${t[1]?"ok":"ko"}" style="flex-direction:column;gap:2px"><div><b>${lab[k]}.</b> ${esc(t[0])}${s?" (cochée)":""}</div><div class="ex">${esc(t[2])}</div></div>`:`<button class="opt ${s?"sel":""}" data-a="sel" data-i="${p}"><b>${lab[k]}.</b> <span>${esc(t[0])}</span></button>`});
+return o+(Q.rev?`<button class="pri" data-a="next" style="width:100%">${Q.i+1<Q.list.length?"Question suivante":"Voir le score"}</button>`:`<button class="pri" data-a="val" style="width:100%">Valider</button><div class="mut">Touche les propositions que tu penses vraies.</div>`)+"</div>"}
+function vFc(){if(FI){const c=FI.l[FI.i];return `<div class="row sp"><span class="mut">Carte ${FI.i+1}/${FI.l.length}</span><button data-a="fquit">Quitter</button></div><button class="card fc" data-a="flip">${FI.b?esc(c.b):esc(c.f)}</button><div class="row"><button style="flex:1" data-a="fp">◀ Précédente</button><button class="pri" style="flex:1" data-a="fn">Suivante ▶</button></div>`}
+const f=flt.fc||{},l=FC.filter(c=>!f.u||c.ue===f.u);return `<h1>Flashcards</h1><div class="card"><select data-a="fu" data-s="fc" style="width:100%"><option value="">Toutes les UE</option>${UES.map(u=>`<option value="${u.id}" ${f.u===u.id?"selected":""}>${esc(u.s)}</option>`).join("")}</select><p>${l.length} carte(s)</p>`+(l.length?`<button class="pri" data-a="fgo" style="width:100%">Réviser (recto/verso au toucher)</button>`:`<div class="mut">Les cartes arrivent UE par UE.</div>`)+"</div>"}
+function vInfo(){return "<h1>Infos d'examen</h1>"+INFOS.map(i=>`<div class="card">${tagU(ue(i.ue))}<h2 style="margin-top:6px">${esc(i.t)}</h2><div>${esc(i.b)}</div></div>`).join("")+`<div class="card"><button data-a="reset" style="width:100%">Effacer ma progression</button></div>`}
+document.addEventListener("change",e=>{const a=e.target.dataset;if(a.a==="fu"){flt[a.s]={u:e.target.value||undefined};render()}if(a.a==="fc"){flt[a.s].c=e.target.value;render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.tagName==="SELECT")return;const a=b.dataset.a,i=b.dataset.i;
+if(a==="tab"){tab=i;Q=null;FI=null}
+else if(a==="tg"){S.done[i]=!S.done[i];save()}
+else if(a==="go"){const f=flt[i]||{};const l=shuf(QS.filter(q=>q.src===i&&(!f.u||q.ue===f.u)&&(f.c===undefined||f.c===""||q.ch==f.c))).map(q=>Object.assign({},q,{order:shuf(q.ps.map((_,k)=>k))}));Q={src:i,list:l,i:0,sc:0,done:0,sel:{},rev:false,u:f.u}}
+else if(a==="sel"){Q.sel[i]=!Q.sel[i]}
+else if(a==="val"){const q=Q.list[Q.i];Q.rev=true;Q.done++;if(q.ps.every((p,k)=>!!p[1]===!!Q.sel[k]))Q.sc++}
+else if(a==="next"){if(Q.i+1<Q.list.length){Q.i++;Q.sel={};Q.rev=false}else endQ()}
+else if(a==="stop"){endQ()}
+else if(a==="quit"){Q=null}
+else if(a==="fgo"){const f=flt.fc||{};FI={l:shuf(FC.filter(c=>!f.u||c.ue===f.u)),i:0,b:false}}
+else if(a==="flip"){FI.b=!FI.b}else if(a==="fn"){FI.i=(FI.i+1)%FI.l.length;FI.b=false}else if(a==="fp"){FI.i=(FI.i+FI.l.length-1)%FI.l.length;FI.b=false}else if(a==="fquit"){FI=null}
+else if(a==="reset"){if(b.dataset.c){S={done:{},hist:[]};save();b.dataset.c="";b.textContent="Effacer ma progression"}else{b.dataset.c="1";b.textContent="Touche encore pour confirmer"}return}
+render();window.scrollTo(0,0)});
+function endQ(){Q.end=true;if(Q.done){S.hist.push({src:Q.src,ue:Q.u||"",sc:Q.sc,n:Q.done});save()}}
+render();
+</script></body></html>
